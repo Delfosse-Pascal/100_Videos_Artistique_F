@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecteur — Musique de la grotte</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+<style>
+body{padding:14px}
+.piste{
+  background:var(--carte);border:1px solid var(--bordure);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px;
+  display:flex;flex-direction:column;gap:8px;
+  animation:apparition .5s ease-out both;
+}
+.piste audio{width:100%}
+.piste .titre{color:var(--or);font-weight:bold;font-size:1rem}
+.piste .meta{font-size:.8rem;color:var(--pierre-clair)}
+.piste.active{border-color:var(--orange);box-shadow:0 0 22px rgba(255,140,58,.35)}
+.note{
+  background:linear-gradient(160deg,rgba(255,140,58,.12),rgba(61,40,23,.4));
+  border:1px solid var(--bordure);border-radius:14px;
+  padding:14px 18px;margin-bottom:14px;
+}
+</style>
+</head>
+<body>
+
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+
+<header></header>
+
+<nav class="barre">
+  <label class="outil" for="selPolice">Police
+    <select id="selPolice" aria-label="Choix de police"></select>
+  </label>
+  <button id="btnTheme" class="outil" type="button">Mode clair</button>
+</nav>
+
+<main>
+  <div class="note">
+    <strong style="color:var(--or)">Lecteur dédié</strong> — laissez cette fenêtre ouverte pendant que vous
+    naviguez. La musique continue. Lancez une piste manuellement (pas de lecture auto).
+  </div>
+
+  <div id="liste"></div>
+</main>
+
+<script>
+(function(){
+  const pistes = [
+    {fichier:'musique/Musique (1).mp3', taille:'0,72 Mo'},
+    {fichier:'musique/Musique (2).mp3', taille:'8,43 Mo'},
+    {fichier:'musique/Musique (3).mp3', taille:'7,70 Mo'},
+    {fichier:'musique/Musique (4).mp3', taille:'4,30 Mo'},
+    {fichier:'musique/Musique (5).mp3', taille:'10,76 Mo'},
+    {fichier:'musique/Musique (6).mp3', taille:'2,19 Mo'},
+    {fichier:'musique/Musique (7).mp3', taille:'14,61 Mo'}
+  ];
+  const liste = document.getElementById('liste');
+  pistes.forEach((p,i)=>{
+    const d = document.createElement('div');
+    d.className='piste';
+    const nom = p.fichier.split('/').pop();
+
+    const titre = document.createElement('div');
+    titre.className='titre';
+    titre.textContent='Piste '+(i+1)+' — '+nom;
+
+    const audio = document.createElement('audio');
+    audio.controls=true;
+    audio.preload='metadata';
+    const src = document.createElement('source');
+    src.src = p.fichier;
+    src.type='audio/mpeg';
+    audio.appendChild(src);
+
+    const meta = document.createElement('div');
+    meta.className='meta';
+    meta.innerHTML='Fichier : '+nom+' &nbsp;·&nbsp; Taille : '+p.taille+' &nbsp;·&nbsp; <span class="etat"></span>';
+
+    d.appendChild(titre);
+    d.appendChild(audio);
+    d.appendChild(meta);
+    liste.appendChild(d);
+
+    const etat = meta.querySelector('.etat');
+    audio.addEventListener('error', ()=>{ etat.textContent='Erreur chargement'; etat.style.color='#ff6b6b'; });
+    audio.addEventListener('canplay', ()=>{ etat.textContent='Prêt'; etat.style.color='var(--or)'; });
+    audio.addEventListener('play', ()=>{
+      document.querySelectorAll('.piste').forEach(x=>x.classList.remove('active'));
+      d.classList.add('active');
+      document.querySelectorAll('audio').forEach(x=>{if(x!==audio) x.pause()});
+    });
+
+    titre.style.cursor='pointer';
+    titre.addEventListener('click', ()=>{
+      if(audio.paused) audio.play().catch(err=>{etat.textContent='Refusé : '+err.message; etat.style.color='#ff6b6b';});
+      else audio.pause();
+    });
+  });
+})();
+</script>
+</body>
+</html>

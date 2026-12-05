@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidéos 1–25 — Joaillerie artisanale</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/site.js" defer></script>
+<style>
+/* Page 1 : mosaïque dense */
+.grille{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.carte video{aspect-ratio:16/9;object-fit:cover}
+.carte:nth-child(5n){border-color:var(--orange)}
+</style>
+</head>
+<body class="layout-mosaique">
+
+<svg class="stalactites" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" preserveAspectRatio="none">
+  <path d="M0,0 L60,0 L75,45 L90,0 L170,0 L190,60 L210,0 L290,0 L305,35 L320,0 L400,0 L420,70 L440,0 L520,0 L535,40 L550,0 L630,0 L650,55 L670,0 L750,0 L765,30 L780,0 L860,0 L880,65 L900,0 L980,0 L995,45 L1010,0 L1090,0 L1110,55 L1130,0 L1200,0 Z" fill="#3d2817"/>
+</svg>
+<div class="corde gauche"></div>
+<div class="corde droite"></div>
+
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+
+<header></header>
+
+<nav class="barre">
+  <a id="btnMusique" href="#" data-href="../lecteur-audio.html" class="outil musique">Musique</a>
+  <label class="outil" for="selPolice">Police
+    <select id="selPolice" aria-label="Choix de police"></select>
+  </label>
+  <a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html" class="outil">Accueil</a>
+  <button id="btnTheme" class="outil" type="button">Mode clair</button>
+</nav>
+
+<main>
+  <section class="intro">
+    <h1 style="color:var(--or)">Vidéos 1 à 25 — Mosaïque</h1>
+    <p>Premier tronçon des cent vidéos artistiques. Cliquez sur une miniature pour l'agrandir
+    (touche <strong>Échap</strong> pour fermer).</p>
+  </section>
+
+  <nav class="pagination">
+    <a class="actif" href="index.html">1–25</a>
+    <a href="page2.html">26–50</a>
+    <a href="page3.html">51–75</a>
+    <a href="page4.html">76–100</a>
+  </nav>
+
+  <section class="grille" id="grille"></section>
+
+  <nav class="pagination">
+    <a class="actif" href="index.html">1–25</a>
+    <a href="page2.html">26–50</a>
+    <a href="page3.html">51–75</a>
+    <a href="page4.html">76–100</a>
+  </nav>
+</main>
+
+<footer>Vidéos 1–25 sur 100.</footer>
+
+<script src="videos-data.js"></script>
+<script>rendreVideos(1,25);</script>
+</body>
+</html>

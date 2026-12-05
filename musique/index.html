@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musique — Joaillerie artisanale</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/site.js" defer></script>
+<style>
+/* Mise en page musique : colonnes alternées */
+.grille-musique{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+}
+.piste-c{
+  background:linear-gradient(150deg,var(--carte),rgba(61,40,23,.5));
+  border:1px solid var(--bordure);
+  border-radius:18px;padding:18px 20px;
+  box-shadow:var(--ombre);
+  position:relative;overflow:hidden;
+  animation:apparition .6s ease-out both;
+}
+.piste-c::before{
+  content:"";position:absolute;top:-20px;right:-20px;
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,140,58,.4),transparent 70%);
+  pointer-events:none;
+}
+.piste-c .num{
+  font-size:2.4rem;color:var(--or);font-weight:bold;
+  text-shadow:0 2px 8px rgba(255,140,58,.4);
+}
+.piste-c .nom{color:var(--texte);font-size:1rem;margin:4px 0 10px;word-break:break-all}
+.piste-c audio{width:100%;margin:8px 0}
+.piste-c .meta{font-size:.85rem;color:var(--pierre-clair)}
+.piste-c .meta strong{color:var(--or)}
+.piste-c:nth-child(even){border-color:var(--orange-doux)}
+.piste-c:nth-child(3n){background:linear-gradient(150deg,rgba(61,40,23,.6),var(--carte))}
+</style>
+</head>
+<body class="layout-colonne">
+
+<svg class="stalactites" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" preserveAspectRatio="none">
+  <path d="M0,0 L80,0 L95,50 L110,0 L200,0 L220,65 L240,0 L320,0 L335,40 L350,0 L440,0 L460,70 L480,0 L560,0 L575,45 L590,0 L680,0 L700,55 L720,0 L800,0 L815,35 L830,0 L920,0 L940,65 L960,0 L1040,0 L1055,40 L1070,0 L1160,0 L1180,50 L1200,0 Z" fill="#3d2817"/>
+</svg>
+<div class="corde gauche"></div>
+<div class="corde droite"></div>
+
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+
+<header></header>
+
+<nav class="barre">
+  <a id="btnMusique" href="#" data-href="../lecteur-audio.html" class="outil musique">Musique</a>
+  <label class="outil" for="selPolice">Police
+    <select id="selPolice" aria-label="Choix de police"></select>
+  </label>
+  <a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html" class="outil">Accueil</a>
+  <button id="btnTheme" class="outil" type="button">Mode clair</button>
+</nav>
+
+<main>
+  <section class="intro">
+    <h1 style="color:var(--or)">Sept pièces sonores</h1>
+    <p>Pistes brutes enregistrées dans la grotte, l'huile coulant le long des stalactites.
+    Chaque lecteur agit indépendamment ; pour la persistance entre pages, ouvrez la fenêtre dédiée
+    via le bouton <strong>Musique</strong> en haut.</p>
+  </section>
+
+  <section class="grille-musique" id="liste"></section>
+</main>
+
+<footer>Musique de la grotte — 7 pistes.</footer>
+
+<script>
+const pistes = [
+  {f:'Musique (1).mp3', t:'0,72 Mo'},
+  {f:'Musique (2).mp3', t:'8,43 Mo'},
+  {f:'Musique (3).mp3', t:'7,70 Mo'},
+  {f:'Musique (4).mp3', t:'4,30 Mo'},
+  {f:'Musique (5).mp3', t:'10,76 Mo'},
+  {f:'Musique (6).mp3', t:'2,19 Mo'},
+  {f:'Musique (7).mp3', t:'14,61 Mo'}
+];
+const liste = document.getElementById('liste');
+pistes.forEach((p,i)=>{
+  const d = document.createElement('div');
+  d.className = 'piste-c';
+  const audio = document.createElement('audio');
+  audio.controls = true;
+  audio.preload = 'metadata';
+  const source = document.createElement('source');
+  source.src = p.f;
+  source.type = 'audio/mpeg';
+  audio.appendChild(source);
+
+  const num = document.createElement('div');
+  num.className = 'num';
+  num.textContent = String(i+1).padStart(2,'0');
+
+  const nom = document.createElement('div');
+  nom.className = 'nom';
+  nom.textContent = p.f;
+
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.innerHTML = '<strong>Fichier :</strong> '+p.f+'<br><strong>Taille :</strong> '+p.t+'<br><span class="etat"></span>';
+
+  d.appendChild(num);
+  d.appendChild(nom);
+  d.appendChild(audio);
+  d.appendChild(meta);
+  liste.appendChild(d);
+
+  const etat = meta.querySelector('.etat');
+  audio.addEventListener('error', ()=>{ etat.textContent = 'Erreur de chargement audio'; etat.style.color='#ff6b6b'; });
+  audio.addEventListener('canplay', ()=>{ etat.textContent = 'Prêt'; etat.style.color='var(--or)'; });
+  audio.addEventListener('play', ()=>{
+    document.querySelectorAll('.piste-c').forEach(x=>x.classList.remove('active'));
+    d.classList.add('active');
+    document.querySelectorAll('audio').forEach(x=>{if(x!==audio) x.pause()});
+  });
+
+  // Carte cliquable : clic sur la carte (hors contrôles audio) lance la piste
+  d.addEventListener('click', e=>{
+    if(e.target.closest('audio')) return;
+    if(audio.paused){ audio.play().catch(err=>{ etat.textContent='Lecture refusée : '+err.message; etat.style.color='#ff6b6b'; }); }
+    else { audio.pause(); }
+  });
+  d.style.cursor='pointer';
+});
+</script>
+</body>
+</html>

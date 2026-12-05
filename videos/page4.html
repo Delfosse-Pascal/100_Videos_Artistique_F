@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vidéos 76–100 — Joaillerie artisanale</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/site.js" defer></script>
+<style>
+/* Page 4 : disposition braise, alternance grande/petite */
+.grille{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;grid-auto-flow:dense}
+.carte{
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,140,58,.18),var(--carte) 60%);
+  border:1px solid var(--orange-doux);
+  border-radius:18px;
+}
+.carte video{aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.carte:nth-child(6n+1){grid-column:span 2}
+.carte:nth-child(6n+1) video{aspect-ratio:21/9}
+@media(max-width:780px){.carte:nth-child(6n+1){grid-column:auto}}
+.carte:nth-child(6n+1){border-color:var(--orange);box-shadow:0 0 30px rgba(255,140,58,.25)}
+</style>
+</head>
+<body>
+
+<svg class="stalactites" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" preserveAspectRatio="none">
+  <path d="M0,0 L70,0 L90,60 L110,0 L210,0 L230,70 L250,0 L350,0 L365,45 L380,0 L480,0 L500,65 L520,0 L620,0 L640,55 L660,0 L760,0 L780,70 L800,0 L900,0 L920,50 L940,0 L1040,0 L1060,65 L1080,0 L1180,0 L1200,55 L1200,0 Z" fill="#ff8c3a" opacity=".5"/>
+</svg>
+<div class="corde gauche"></div>
+<div class="corde droite"></div>
+
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+
+<header></header>
+
+<nav class="barre">
+  <a id="btnMusique" href="#" data-href="../lecteur-audio.html" class="outil musique">Musique</a>
+  <label class="outil" for="selPolice">Police
+    <select id="selPolice" aria-label="Choix de police"></select>
+  </label>
+  <a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html" class="outil">Accueil</a>
+  <button id="btnTheme" class="outil" type="button">Mode clair</button>
+</nav>
+
+<main>
+  <section class="intro">
+    <h1 style="color:var(--or)">Vidéos 76 à 100 — Braise</h1>
+    <p>Dernier tronçon. Disposition irrégulière, une vidéo plus large par rangée pour
+    marquer le rythme. Cliquez sur une vidéo pour l'agrandir. <strong>Échap</strong> referme.</p>
+  </section>
+
+  <nav class="pagination">
+    <a href="index.html">1–25</a>
+    <a href="page2.html">26–50</a>
+    <a href="page3.html">51–75</a>
+    <a class="actif" href="page4.html">76–100</a>
+  </nav>
+
+  <section class="grille" id="grille"></section>
+
+  <nav class="pagination">
+    <a href="index.html">1–25</a>
+    <a href="page2.html">26–50</a>
+    <a href="page3.html">51–75</a>
+    <a class="actif" href="page4.html">76–100</a>
+  </nav>
+</main>
+
+<footer>Vidéos 76–100 sur 100 — fin du parcours.</footer>
+
+<script src="videos-data.js"></script>
+<script>rendreVideos(76,100);</script>
+</body>
+</html>

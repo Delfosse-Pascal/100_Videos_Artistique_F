@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joaillerie artisanale — Accueil</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/site.js" defer></script>
+<style>
+.accueil .tuiles{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px}
+.titre-grotte{
+  text-align:center;font-size:clamp(2rem,5vw,3.6rem);
+  color:var(--or);margin-bottom:6px;
+  text-shadow:0 0 18px rgba(255,140,58,.5),0 3px 10px rgba(0,0,0,.6);
+  letter-spacing:.04em;
+}
+.sous-titre{text-align:center;color:var(--pierre-clair);margin-bottom:24px;font-style:italic}
+</style>
+</head>
+<body class="accueil">
+
+<svg class="stalactites" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80" preserveAspectRatio="none">
+  <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#3d2817"/><stop offset="1" stop-color="#0a0807"/>
+  </linearGradient></defs>
+  <path d="M0,0 L60,0 L70,40 L80,0 L140,0 L160,55 L180,0 L240,0 L255,30 L270,0 L340,0 L360,60 L380,0 L460,0 L475,45 L490,0 L560,0 L580,70 L600,0 L680,0 L700,50 L720,0 L800,0 L815,35 L830,0 L900,0 L920,65 L940,0 L1020,0 L1040,55 L1060,0 L1140,0 L1160,40 L1180,0 L1200,0 L1200,0 L0,0 Z" fill="url(#g1)"/>
+</svg>
+<div class="corde gauche"></div>
+<div class="corde droite"></div>
+
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+
+<header></header>
+
+<nav class="barre">
+  <a id="btnMusique" href="#" data-href="lecteur-audio.html" class="outil musique">Musique</a>
+  <label class="outil" for="selPolice">Police
+    <select id="selPolice" aria-label="Choix de police"></select>
+  </label>
+  <a href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/index.html" class="outil">Accueil</a>
+  <button id="btnTheme" class="outil" type="button">Mode clair</button>
+</nav>
+
+<main>
+  <section class="intro">
+    <h1 class="titre-grotte">Atelier sous la lampe</h1>
+    <p class="sous-titre">Bienvenue dans la grotte du joaillier — cordes tendues, faisceaux d'huile, stalactites de cuivre.</p>
+    <p>Ici reposent cent vidéos d'art et sept pièces sonores. Tournez les bagues de cire, suivez les cordes,
+    poussez la porte de musique. La lampe brûle pour vous.</p>
+  </section>
+
+  <section class="tuiles">
+    <a class="tuile rect" href="musique/index.html"><span>Musique — 7 pistes</span></a>
+    <a class="tuile ronde" href="videos/index.html"><span>Vidéos 1–25</span></a>
+    <a class="tuile carre" href="videos/page2.html"><span>Vidéos 26–50</span></a>
+    <a class="tuile losange" href="videos/page3.html"><span>Vidéos 51–75</span></a>
+    <a class="tuile trapeze" href="videos/page4.html"><span>Vidéos 76–100</span></a>
+  </section>
+
+  <section class="intro" style="margin-top:32px">
+    <h2 style="color:var(--or);margin-bottom:8px">Navigation</h2>
+    <p>Toutes les pages partagent la même barre du haut. Le bouton <strong>Musique</strong> ouvre le lecteur
+    dans une fenêtre dédiée — la musique continue pendant la navigation. La touche <strong>Échap</strong>
+    referme les agrandissements de vidéos.</p>
+  </section>
+</main>
+
+<footer>Grotte artisanale — site local, navigable hors-ligne.</footer>
+</body>
+</html>
